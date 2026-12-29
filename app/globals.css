@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* 값의 근거: docs/DESIGN.md. 모서리는 각지게, 그림자는 쓰지 않는다. 원형은 아이콘 버튼에만 쓴다. */
+@theme {
+  --font-sans:
+    "BMW Type Next Latin", Inter, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --text-sm--line-height: 1.55;
+  --text-base--line-height: 1.55;
+  --color-ink: #262626;
+  --color-body: #3c3c3c;
+  --color-muted: #6b6b6b;
+  --color-line: #e6e6e6;
+  --color-line-strong: #cccccc;
+  --color-soft: #f7f7f7;
+  --color-strong: #ebebeb;
+  /* 화면 위쪽 띠에만 쓴다. */
+  --color-dark: #1a2129;
+  --color-on-dark-soft: #bbbbbb;
+  /* 주요 버튼과 선택 표시에만 쓴다. 진행률과 상태 표시는 ink로 그린다. */
+  --color-primary: #1c69d4;
+  --color-primary-active: #0653b6;
+  --color-primary-disabled: #d6d6d6;
+  --color-danger: #dc2626;
+}
+
+@layer base {
+  /* 제목 700, 본문 300, 메뉴와 작은 표시 400만 쓴다. */
+  body {
+    @apply bg-white font-light text-body antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2 {
+    @apply font-bold text-ink;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+  dialog::backdrop {
+    background: rgb(26 33 41 / 0.6);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center border border-line-strong bg-white px-8 text-sm leading-none font-bold tracking-[0.5px] text-ink active:bg-soft disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-primary bg-primary text-white active:border-primary-active active:bg-primary-active disabled:border-primary-disabled disabled:bg-primary-disabled disabled:text-muted disabled:opacity-100;
+  }
+  .btn-danger {
+    @apply border-danger bg-danger text-white active:bg-danger active:opacity-90;
+  }
+  .btn-on-dark {
+    @apply border-white bg-transparent text-white active:bg-white/15;
+  }
+  .btn-ghost {
+    @apply inline-flex size-10 items-center justify-center rounded-full text-muted hover:text-ink active:bg-strong;
+  }
+  .btn-text {
+    @apply min-h-9 px-2 text-sm font-bold text-ink underline-offset-2 hover:underline;
+  }
+  .field {
+    @apply h-12 w-full border border-line-strong bg-white px-4 text-base text-ink;
+  }
+  .field:focus {
+    @apply border-ink outline-none;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+  .panel {
+    @apply border border-line bg-white;
+  }
+  .hero {
+    @apply bg-dark text-white;
+  }
+  .hero :focus-visible {
+    @apply outline-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
