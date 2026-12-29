@@ -10,7 +10,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { type MenuUser, SideMenu, type View } from "@/components/SideMenu";
 import { ITEMS_URL, request, updateItem } from "@/lib/api";
 import { formatPeriod, normalizeDate, shiftDate, today } from "@/lib/dates";
-import { PERIOD_LABEL, STATUS_LABEL } from "@/lib/labels";
+import { STATUS_LABEL } from "@/lib/labels";
 import { placeItem } from "@/lib/order";
 import { type Item, type Period, STATUSES, type Status } from "@/types/item";
 
@@ -84,17 +84,14 @@ export default function Planner({ user }: { user: MenuUser }) {
       <SideMenu user={user} value={view} onChange={setView} onAdd={() => setDialog({ type: "create" })} />
 
       <main className="min-w-0 flex-1">
-        <div className="hero px-4 py-8 md:px-8 lg:py-12">
-          <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-x-8 gap-y-6">
-            <div>
-              <p className="mb-2 text-sm text-on-dark-soft">
-                {isDashboard ? "날짜와 관계없이 모든 항목을 보여줍니다." : PERIOD_LABEL[view]}
-              </p>
+        <div className="hero px-4 py-3 md:px-8 md:py-4">
+          <div className="mx-auto flex max-w-[90rem] min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <div className="min-w-0">
               {isDashboard ? (
-                <h2 className="text-2xl leading-tight text-white md:text-[2rem] lg:text-5xl">전체 현황</h2>
+                <h2 className="text-xl leading-tight text-white lg:text-2xl">전체 현황</h2>
               ) : (
                 <h2
-                  className="text-2xl leading-tight text-white tabular-nums md:text-[2rem] lg:text-5xl"
+                  className="text-xl leading-tight text-white tabular-nums lg:text-2xl"
                   data-testid="period-label"
                 >
                   {formatPeriod(period, date)}
@@ -105,7 +102,7 @@ export default function Planner({ user }: { user: MenuUser }) {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  className="btn btn-on-dark size-12 rounded-full px-0 text-xl"
+                  className="btn btn-on-dark size-10 min-h-0 rounded-full px-0 text-lg"
                   aria-label="이전"
                   onClick={() => setDate(shiftDate(period, date, -1))}
                 >
@@ -113,13 +110,13 @@ export default function Planner({ user }: { user: MenuUser }) {
                 </button>
                 <button
                   type="button"
-                  className="btn btn-on-dark size-12 rounded-full px-0 text-xl"
+                  className="btn btn-on-dark size-10 min-h-0 rounded-full px-0 text-lg"
                   aria-label="다음"
                   onClick={() => setDate(shiftDate(period, date, 1))}
                 >
                   ›
                 </button>
-                <button type="button" className="btn btn-on-dark ml-2" onClick={() => setDate(today())}>
+                <button type="button" className="btn btn-on-dark min-h-10 px-5" onClick={() => setDate(today())}>
                   오늘
                 </button>
               </div>
@@ -127,14 +124,11 @@ export default function Planner({ user }: { user: MenuUser }) {
           </div>
         </div>
 
-        <div className="mx-auto max-w-[90rem] px-4 py-6 md:px-8">
-          <div className="mb-6 flex items-center justify-end gap-3">
-            <label htmlFor="status-filter" className="text-sm font-bold text-ink">
-              상태
-            </label>
+        <div className="mx-auto max-w-[90rem] px-4 py-5 md:px-8">
+          <div className="mb-4 flex justify-end">
             <select
-              id="status-filter"
-              className="field w-36"
+              aria-label="상태"
+              className="field w-32"
               value={filter ?? ""}
               onChange={(event) => setFilter((event.target.value || null) as Status | null)}
             >

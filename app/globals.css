@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* 값의 근거: docs/DESIGN.md. 모서리는 각지게, 그림자는 쓰지 않는다. 원형은 아이콘 버튼에만 쓴다. */
+/* 값의 근거: docs/DESIGN.md. 모서리는 각지게, 그림자는 쓰지 않는다. 원형은 아이콘 버튼에만 쓴다.
+   입력칸과 선택 목록만 예외로 4px 모서리와 옅은 그림자를 쓴다. */
 @theme {
   --font-sans:
     "BMW Type Next Latin", Inter, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -42,7 +43,7 @@
     cursor: not-allowed;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink;
+    @apply outline-2 outline-offset-2 outline-primary/60;
   }
   dialog::backdrop {
     background: rgb(26 33 41 / 0.6);
@@ -63,17 +64,65 @@
     @apply border-white bg-transparent text-white active:bg-white/15;
   }
   .btn-ghost {
-    @apply inline-flex size-10 items-center justify-center rounded-full text-muted hover:text-ink active:bg-strong;
+    @apply inline-flex size-8 items-center justify-center rounded-full text-muted hover:text-ink active:bg-strong;
   }
   .btn-text {
     @apply min-h-9 px-2 text-sm font-bold text-ink underline-offset-2 hover:underline;
   }
   .field {
-    @apply h-12 w-full border border-line-strong bg-white px-4 text-base text-ink;
+    @apply h-11 w-full rounded-sm border border-line-strong bg-white px-3.5 text-sm font-normal text-ink transition-[border-color,box-shadow] duration-150 hover:border-muted/60;
   }
   .field:focus {
-    @apply border-ink outline-none;
-    box-shadow: inset 0 0 0 1px var(--color-ink);
+    @apply border-primary/60 ring-3 ring-primary/12 outline-none;
+  }
+
+  /* 화살표를 직접 그린다. 펼친 목록은 지원하는 브라우저(Chrome, Edge)에서만 꾸미고, 나머지는 기본 목록을 쓴다. */
+  select.field {
+    @apply appearance-none truncate pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b6b6b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+  }
+  @supports (appearance: base-select) {
+    select.field,
+    select.field::picker(select) {
+      appearance: base-select;
+    }
+    select.field {
+      align-items: center;
+    }
+    select.field::picker-icon {
+      display: none;
+    }
+    select.field::picker(select) {
+      @apply max-h-72 rounded-sm border border-line bg-white p-1 text-sm;
+      min-width: anchor-size(width);
+      max-width: min(26rem, calc(100vw - 2rem));
+      margin-block: 0.375rem;
+      box-shadow: 0 8px 24px rgb(26 33 41 / 0.12);
+    }
+    select.field option {
+      @apply flex min-h-9 items-center justify-between gap-3 rounded-xs px-2.5 py-1.5 font-normal text-body outline-none;
+    }
+    select.field option:hover,
+    select.field option:focus-visible {
+      @apply bg-primary/8 text-ink;
+    }
+    select.field option:checked {
+      @apply font-bold text-primary;
+    }
+    /* 고른 항목의 체크 표시는 오른쪽에 둔다. */
+    select.field option::checkmark {
+      order: 1;
+      content: "✓";
+    }
+    select.field optgroup {
+      @apply px-1 pt-2 text-xs font-normal text-muted;
+    }
+    select.field optgroup option {
+      @apply -mx-1 text-sm;
+    }
   }
   .panel {
     @apply border border-line bg-white;

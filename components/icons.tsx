@@ -18,6 +18,14 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
+/** 할 일(todo)을 끝냈다(done)는 뜻의 체크 표시 */
+export const LogoMark = () => (
+  <svg viewBox="0 0 24 24" className="size-[1.1em] shrink-0" fill="none" aria-hidden="true">
+    <path d="M1 1h22v22H1z" className="fill-primary" />
+    <path d="M6 12.5l4 4 8-9" stroke="#fff" strokeWidth={3} />
+  </svg>
+);
+
 export const PlusIcon = () => (
   <Icon>
     <path d="M12 5v14M5 12h14" />

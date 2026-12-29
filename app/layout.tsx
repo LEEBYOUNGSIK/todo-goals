@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { APP_NAME, APP_TAGLINE } from "@/lib/labels";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "할 일과 목표",
+  title: `${APP_NAME} · ${APP_TAGLINE}`,
   description: "일일 할 일을 주간계획과 1년 목표에 연결해 관리합니다.",
 };
 

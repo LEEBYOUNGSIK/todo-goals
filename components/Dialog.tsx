@@ -2,6 +2,10 @@
 
 import { type ReactNode, useEffect, useId, useRef } from "react";
 
+/** 선택 목록이 열려 있으면 Esc는 목록만 닫는다. */
+const isPickerOpen = () =>
+  CSS.supports("selector(select:open)") && document.querySelector("select:open") !== null;
+
 interface Props {
   title: string;
   onClose: () => void;
@@ -23,7 +27,7 @@ export function Dialog({ title, onClose, children }: Props) {
   // 저장 버튼이 비활성화되면 포커스가 창 밖으로 나가므로 document에서 받는다.
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || isPickerOpen()) return;
       event.preventDefault();
       onClose();
     }

@@ -81,6 +81,23 @@ test("상태 필터, 로딩, 조회 오류와 재시도", async ({ page }) => {
   await expect(page.getByText("이 상태의 항목이 없습니다.")).toBeVisible();
 });
 
+test("선택 목록에서 Esc를 누르면 목록만 닫힌다", async ({ page }) => {
+  await openAt(page, "2035-02-07");
+  await page.getByRole("button", { name: "항목 추가" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("기간").click();
+  const option = dialog.getByRole("option", { name: "주간" });
+  await expect(option).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(option).toBeHidden();
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel("기간").click();
+  await option.click();
+  await expect(dialog.getByLabel("기간")).toHaveValue("weekly");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
 test("저장 중에는 Esc로 닫히지 않고 실패하면 입력이 남는다", async ({ page }) => {
   await openAt(page, "2035-01-03");
   let release = () => {};

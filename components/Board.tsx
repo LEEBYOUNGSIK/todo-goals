@@ -139,7 +139,7 @@ export function Board({ items, filter, savingIds, onMove, onEdit, onDelete }: Pr
       onDragCancel={endDrag}
       onDragEnd={handleDragEnd}
     >
-      <div className={`grid gap-4 ${filter ? "" : "md:grid-cols-3"}`}>
+      <div className={`grid grid-cols-1 gap-4 md:max-lg:gap-3 ${filter ? "" : "md:grid-cols-3"}`}>
         {STATUSES.filter((status) => !filter || status === filter).map((status) => {
           const column = shown.filter((item) => item.status === status);
           return (
@@ -181,11 +181,10 @@ function Column({ status, ids, isTarget, children }: ColumnProps) {
       ref={setNodeRef}
       aria-label={STATUS_LABEL[status]}
       data-testid={`column-${status}`}
-      className={`p-3 transition-colors md:min-h-72 ${isTarget ? "bg-strong" : "bg-soft"}`}
+      className={`p-3 transition-colors md:max-lg:p-2 md:min-h-72 ${isTarget ? "bg-strong" : "bg-soft"}`}
     >
-      <h2 className="mb-3 flex justify-between px-1 text-base">
+      <h2 className="mb-3 px-1 text-base">
         {STATUS_LABEL[status]}
-        <span className="font-light tabular-nums text-muted">{ids.length}</span>
       </h2>
       <SortableContext id={status} items={ids} strategy={verticalListSortingStrategy}>
         {ids.length === 0 ? (

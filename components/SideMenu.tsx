@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ComponentType } from "react";
-import { DashboardIcon, DayIcon, GoalIcon, LogoutIcon, PlusIcon, WeekIcon } from "@/components/icons";
-import { PERIOD_LABEL } from "@/lib/labels";
+import { DashboardIcon, DayIcon, GoalIcon, LogoMark, LogoutIcon, PlusIcon, WeekIcon } from "@/components/icons";
+import { APP_NAME, PERIOD_LABEL } from "@/lib/labels";
 import type { Period } from "@/types/item";
 
 export type View = "dashboard" | Period;
@@ -30,7 +30,10 @@ export function SideMenu({ user, value, onChange, onAdd }: Props) {
   return (
     <header className="flex flex-col border-b border-line p-4 pb-0 md:sticky md:top-0 md:h-dvh md:w-24 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0 md:px-0 md:py-6 lg:w-60">
       <div className="flex items-center justify-between md:justify-center lg:justify-between lg:px-6">
-        <h1 className="text-xl md:sr-only lg:not-sr-only">할 일과 목표</h1>
+        <h1 className="flex items-center gap-2.5 text-2xl leading-none md:sr-only lg:not-sr-only lg:flex">
+          <LogoMark />
+          {APP_NAME}
+        </h1>
         <button
           type="button"
           className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-white active:bg-primary-active"

@@ -104,11 +104,11 @@ function Row({ node: { item, children }, onEdit, onDelete }: { node: ItemNode } 
         >
           {STATUS_LABEL[item.status]}
         </span>
-        <div className="min-w-40 flex-1">
-          <p className={`text-base leading-snug font-bold ${item.status === "done" ? "text-muted line-through" : "text-ink"}`}>
+        <div className="flex min-w-40 flex-1 flex-wrap items-baseline gap-x-3">
+          <p className={`text-sm font-bold ${item.status === "done" ? "text-muted line-through" : "text-ink"}`}>
             {item.title}
           </p>
-          <p className="mt-0.5 text-sm text-muted">{formatPeriod(item.period, item.date)}</p>
+          <p className="text-xs text-muted">{formatPeriod(item.period, item.date)}</p>
         </div>
         {item.progress && (
           <div className="w-48">
